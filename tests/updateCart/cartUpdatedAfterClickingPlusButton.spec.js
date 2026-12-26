@@ -1,9 +1,6 @@
 import { test } from '../fixtures/fixtures';
 import { COFFEE_PRICES } from '../../src/constants';
-import {
-  priceFormatStr,
-  totalPriceFormatStr,
-} from '../../src/common/helpers/getPriceForQuantity';
+import { priceFormatStr } from '../../src/common/helpers/getPriceForQuantity';
 
 test('Assert cart updated correctly after clicking plus for drinks', async ({
   menuPage,
@@ -39,8 +36,6 @@ test('Assert cart updated correctly after clicking plus for drinks', async ({
   );
 
   await cartPage.assertTotalCheckoutContainsValue(
-    totalPriceFormatStr(
-      COFFEE_PRICES.espresso * 2 + COFFEE_PRICES.cappuccino * 2,
-    ),
+    priceFormatStr(COFFEE_PRICES.espresso * 2 + COFFEE_PRICES.cappuccino * 2),
   );
 });

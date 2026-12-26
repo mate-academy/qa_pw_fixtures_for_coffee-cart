@@ -10,6 +10,10 @@ export const unitPriceFormatStr = (
   return `${unitPrice.toFixed(2)} x ${unitsNumber}`;
 };
 //Total: $10.00
-export const totalPriceFormatStr = (unitsNumber: number): string => {
-  return `Total: ${priceFormatStr(unitsNumber)}`;
+export const totalPriceFormatStr = (
+  unitPrice: number,
+  unitsNumber: number,
+): string => {
+  const sum = unitPrice * unitsNumber;
+  return `Total: ${priceFormatStr(sum)}`;
 };
